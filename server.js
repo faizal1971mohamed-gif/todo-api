@@ -3,6 +3,7 @@ const mongoose = require('mongoose');
 
 const app = express();
 app.use(express.json());
+app.use(express.static(require('path').join(__dirname, 'public')));
 app.use('/api/tasks', require('./routes/tasks'));
 app.use((req, res) => res.status(404).json({ message: 'Route not found' }));
 app.use((err, req, res, next) => {
